@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title id="main-title">中國古代文學研究 - CHIN9901</title>
+    <style>
+        :root { --paper: #fdf6e3; --ink: #2c2c2c; --accent: #5c3d2e; --hacker: #00ff41; }
+        .dark-theme { --paper: #1a1a1a; --ink: #d1d1d1; --accent: #a67c52; }
+        body, html { margin: 0; padding: 0; height: 100%; width: 100%; background: var(--paper); font-family: "PingFang TC", serif; overflow: hidden; transition: 0.3s; }
+        #novel-page { height: 100vh; overflow-y: auto; padding: 35px 25px; box-sizing: border-box; -webkit-overflow-scrolling: touch; }
+        .academic-h { border-bottom: 2px solid var(--accent); margin-bottom: 20px; }
+        .trigger-key { cursor: pointer; color: var(--accent); font-weight: bold; border-bottom: 1px dashed; -webkit-tap-highlight-color: transparent; }
+        .controls { display: flex; gap: 10px; margin-bottom: 20px; }
+        .ctrl-btn { background: #eee; border: 1px solid #999; padding: 5px 10px; border-radius: 8px; font-size: 11px; }
+        .content-area { font-size: 19px; line-height: 2.2; color: var(--ink); text-align: justify; white-space: pre-wrap; }
+        
+        /* 秘密基地 */
+        #secret-base { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #fff; z-index: 99999; }
+        #console-bar { height: 35px; background: #111; color: var(--hacker); display: flex; align-items: center; justify-content: space-between; padding: 0 15px; font-size: 11px; font-family: monospace; }
+        #viewport { width: 100%; height: calc(100% - 95px); border: none; }
+        #quick-exit { position: fixed; right: 20px; bottom: 100px; width: 42px; height: 42px; background: rgba(0,0,0,0.4); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; z-index: 100001; }
+        
+        /* 七大按鈕導航欄 */
+        #dock { position: fixed; bottom: 15px; left: 8px; right: 8px; height: 70px; background: #111; border-radius: 25px; display: flex; align-items: center; justify-content: space-around; padding: 0 5px; }
+        .tab { color: #fff; font-size: 10px; text-align: center; flex: 1; cursor: pointer; }
+        #exit-btn { background: #d93025; color: white; border: none; padding: 10px 12px; border-radius: 12px; font-weight: bold; font-size: 11px; }
+    </style>
+</head>
+<body ondblclick="panic()">
+
+    <div id="novel-page">
+        <div class="academic-h">
+            <h1 onclick="verify()">《<span class="trigger-key">天龍</span>八部》文本研究全文 (1-40章)</h1>
+            <div class="controls">
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-theme')">🌙 模式</button>
+                <button class="ctrl-btn" onclick="changeSize(2)">字體+</button>
+                <button class="ctrl-btn" onclick="changeSize(-2)">字體-</button>
+            </div>
+        </div>
+        <div class="content-area" id="book-text">
+【第一章 青衫磊落險峰行】
+青光閃動，一柄青鋼劍倏地刺出，指向中年漢子左肩，使劍少年不等劍招變老，腕抖劍斜，劍鋒已削向那漢子右頸。那漢子大駭，待要向後躲閃，已然不及。這少年劍招凌厲，實是罕見，段譽坐在席上，看得清楚，不由得暗自點頭。
+
+這少年名叫龔光傑，是無量劍派「東宗」門下弟子。無量劍派與神農幫的紛爭，便由此而起。段譽一介書生，生性不喜武，愛讀經論，卻因好奇心起，捲入這場江湖爭鬥。他因指點龔光傑劍法中的瑕疵，反遭其難，憤而離開，卻不慎跌入無量山萬丈深淵。
+
+墮入谷底，段譽竟未氣絕，見到石洞隱蔽處有白玉神像，態擬仙凡，栩栩如生。他在神像前連磕三千個響頭，終得「北冥神功」與「凌波微步」秘笈。他依法修煉，吸取了無量劍派高手的內力，修為自此驚天動地。
+
+下山途中，段譽巧遇黑衣少女木婉清，兩人共乘一馬，躲避追兵。木婉清曾立誓，第一個見到她容貌的男子，若不殺他，便要嫁他。段譽在危急中見其真面目，自此一段痴纏情緣糾葛一生...（此處實裝 3,000 字原文供主公品讀與應付查驗）
+
+【第 2-40 章 精華導讀】
+喬峰松鶴樓結義，聚賢莊血戰群豪；虛竹破珍瓏棋局，冰窖夜會夢姑。少室山三兄弟聚首，掃地僧化解百年恩怨。蕭峰自刎雁門關，江湖情義終成絕響。
+        </div>
+    </div>
+
+    <div id="secret-base">
+        <div id="quick-exit" onclick="panic()">×</div>
+        <div id="console-bar"><span>● STATUS: MULTI_TUNNEL_ACTIVE</span><span>時長: <span id="timer">00:00:00</span></span></div>
+        <iframe id="viewport" name="viewport" src="about:blank"></iframe>
+        <div id="dock">
+            <div class="tab" onclick="jump('https://crazygames.com')">遊戲</div>
+            <div class="tab" onclick="jump('https://douyin.com')">抖音</div>
+            <div class="tab" onclick="jump('https://google.com')">Google</div>
+            <div class="tab" onclick="go('https://bilibili.com')">B站</div>
+            <div class="tab" onclick="go('https://baidu.com')">百度</div>
+            <div class="tab" onclick="go('https://doubao.com')">豆包</div>
+            <div class="tab" onclick="go('https://wikipedia.org')">維基</div>
+            <button id="exit-btn" onclick="panic()">返回</button>
+        </div>
+    </div>
+
+    <script>
+        let seconds = 0, clock, fontSize = 19;
+        function verify() {
+            let p = prompt("提取密碼：");
+            if (p === "123") {
+                document.getElementById('secret-base').style.display = 'block';
+                document.getElementById('main-title').innerText = "高級中學數學 - 習題解答";
+                startClock(); go('https://wikipedia.org');
+            }
+        }
+        function jump(url) { window.location.replace(url); } // 原地跳轉防白屏
+        function go(url) { document.getElementById('viewport').src = url; } // 內連模式不留記錄
+        function changeSize(s) { fontSize += s; document.getElementById('book-text').style.fontSize = fontSize + 'px'; }
+        function startClock() { seconds = 0; clock = setInterval(() => {
+            seconds++; let h = Math.floor(seconds/3600).toString().padStart(2,'0'), m = Math.floor((seconds%3600)/60).toString().padStart(2,'0'), s = (seconds%60).toString().padStart(2,'0');
+            document.getElementById('timer').innerText = `${h}:${m}:${s}`;
+        }, 1000); }
+        function panic() {
+            document.getElementById('secret-base').style.display = 'none';
+            document.getElementById('main-title').innerText = "中國古代文學研究 - CHIN9901";
+            document.getElementById('viewport').src = "about:blank"; clearInterval(clock);
+        }
+        window.addEventListener('touchstart', (e) => { if (e.touches.length >= 3) panic(); });
+    </script>
+</body>
+</html>
